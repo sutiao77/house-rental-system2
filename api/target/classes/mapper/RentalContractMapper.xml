@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kmbeast.mapper.RentalContractMapper">
+
+    <!-- 你已有的 select/insert/update/delete 映射在这里 -->
+
+    <update id="updateContractInfo" parameterType="map">
+        UPDATE rental_contract
+        <set>
+            <if test="contractFile != null"> contract_file = #{contractFile}, </if>
+            <if test="rentStartDate != null"> rent_start_date = #{rentStartDate}, </if>
+            <if test="rentEndDate != null"> rent_end_date = #{rentEndDate}, </if>
+            <if test="note != null"> note = #{note}, </if>
+            <if test="status != null"> status = #{status}, </if>
+            updated_at = NOW()
+        </set>
+        WHERE id = #{id}
+    </update>
+
+</mapper>
